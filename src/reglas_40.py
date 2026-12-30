@@ -57,8 +57,8 @@ class Jugada:
     """Una acción: lanzar `carta` y, si aplica, levantar cartas de la mesa."""
     carta: str
     tipo: str = "lanzar"          # 'igualacion' | 'suma' | 'lanzar' (sin captura)
-    base: tuple = ()              # la(s) carta(s) de mesa que capturé directamente
-    escalera: tuple = ()          # cartas consecutivas levantadas después
+    base: tuple = ()              
+    escalera: tuple = ()          
     caida: bool = False
     limpia: bool = False
 
@@ -69,9 +69,9 @@ def capturas_posibles(carta: str, mesa: tuple, ultima: str = None) -> list:
 
     # --- BLOQUE 1: IGUALACIÓN ---
     if carta in mesa:
-        resto = quitar(mesa, [carta])          # saco la carta igualada
-        esc = _escalera(resto, carta)          # ¿qué consecutivas siguen?
-        resto = quitar(resto, esc)             # saco también la escalera
+        resto = quitar(mesa, [carta])        
+        esc = _escalera(resto, carta)          
+        resto = quitar(resto, esc)             
         opciones.append(Jugada(carta, "igualacion", (carta,), esc,
                                caida=(ultima == carta), limpia=not resto))
 
